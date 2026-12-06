@@ -1,6 +1,6 @@
 /*
   IoTBhai Full-Stack IoT Engineer Bootcamp
-  Chapter 15 · Practical 1 — Timer wake: deep sleep is a reboot
+  Chapter 15 · Experiment 2 — Timer wake: deep sleep is a reboot   (video 15.1 · deck slide 6)
 
   What it does
   - Wakes, counts the boot, prints two counters, sleeps 10 s, repeats.

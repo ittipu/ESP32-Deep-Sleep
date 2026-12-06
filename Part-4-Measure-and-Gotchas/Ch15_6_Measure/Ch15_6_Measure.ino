@@ -1,6 +1,6 @@
 /*
   IoTBhai Full-Stack IoT Engineer Bootcamp
-  Chapter 15 · Practical 4 — Measure your board's real current
+  Chapter 15 · Experiment 6 — Measure your board's real current   (video 15.4 · deck slides 9-10)
 
   What it does
   - Holds each power state for 10 s so you can read a meter, and prints which one it's in:
