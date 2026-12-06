@@ -1,6 +1,6 @@
 /*
   IoTBhai Full-Stack IoT Engineer Bootcamp
-  Chapter 15 · Experiment 1 — Light sleep vs deep sleep   (video 15.1 · deck slide 5)
+  Chapter 15 · Experiment 1 — Light sleep vs deep sleep   (Part 1 · deck slide 6)
 
   What it does
   - Keeps a counter in normal RAM.

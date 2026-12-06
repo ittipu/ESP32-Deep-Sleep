@@ -1,6 +1,6 @@
 /*
   IoTBhai Full-Stack IoT Engineer Bootcamp
-  Chapter 15 · Experiment 7 — Gotcha: Serial.flush() before sleep   (video 15.4 · deck slide 11)
+  Chapter 15 · Experiment 7 — Gotcha: Serial.flush() before sleep   (Part 4 · deck slide 12)
 
   What it does
   - Every wake prints a long last line, then goes to deep sleep for 4 s.

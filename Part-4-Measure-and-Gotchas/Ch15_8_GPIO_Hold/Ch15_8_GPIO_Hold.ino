@@ -1,6 +1,6 @@
 /*
   IoTBhai Full-Stack IoT Engineer Bootcamp
-  Chapter 15 · Experiment 8 — Gotcha: outputs let go in deep sleep, gpio_hold_en()   (video 15.4 · deck slide 11)
+  Chapter 15 · Experiment 8 — Gotcha: outputs let go in deep sleep, gpio_hold_en()   (Part 4 · deck slide 12)
 
   What it does
   - Turns the LED ON, then deep sleeps for 5 s. It alternates every boot:

@@ -9,16 +9,16 @@ Arduino code for **Chapter 15: Power Management & Deep Sleep** of the **IoTBhai 
 
 Every project in Chapters 11 to 14 ran on a USB cable. A real sensor node lives on a rooftop, in a field or inside a water tank, with **one battery**. This chapter teaches the ESP32 to do its job in a few seconds and then sleep, so a battery lasts **months instead of a day and a half**.
 
-**One idea, one experiment.** Every idea on the slides has a small sketch you can run right after it. Each one is standalone: one folder, one sketch, minimal hardware. **Six of the eight need only the ESP32 and a jumper wire.**
+**One video, four parts, eight experiments.** Every idea on the slides has its own small sketch you upload and run right after it. Each one is standalone: one folder, one sketch, minimal hardware. **Six of the eight need only the ESP32 and a jumper wire.**
 
-| Video | Part | # | Experiment | Hardware | Code |
+| Part | Topic | # | Experiment | Hardware | Code |
 |---|---|---|---|---|---|
-| 15.1 | **Sleep modes & reboot** | 1 | Light sleep vs deep sleep: pause or reboot? | ESP32 only | [`Ch15_1_Light_vs_Deep`](Part-1-Sleep-Modes/Ch15_1_Light_vs_Deep) |
+| 1 | **Sleep modes & reboot** | 1 | Light sleep vs deep sleep: pause or reboot? | ESP32 only | [`Ch15_1_Light_vs_Deep`](Part-1-Sleep-Modes/Ch15_1_Light_vs_Deep) |
 | | | 2 | Timer wake: what survives in RTC memory | ESP32 only | [`Ch15_2_Timer_Wake`](Part-1-Sleep-Modes/Ch15_2_Timer_Wake) |
-| 15.2 | **Wake sources** | 3 | Button wake (ext0) with a timer backup | ESP32 + jumper wire | [`Ch15_3_Button_Wake`](Part-2-Wake-Sources/Ch15_3_Button_Wake) |
+| 2 | **Wake sources** | 3 | Button wake (ext0) with a timer backup | ESP32 + jumper wire | [`Ch15_3_Button_Wake`](Part-2-Wake-Sources/Ch15_3_Button_Wake) |
 | | | 4 | Touch wake: a bare wire becomes a button | ESP32 + jumper wire | [`Ch15_4_Touch_Wake`](Part-2-Wake-Sources/Ch15_4_Touch_Wake) |
-| 15.3 | **The battery node** | 5 | Wake → Read → Show → Sleep | DHT22 + 1.54" e-Paper | [`Ch15_5_Wake_Read_Sleep`](Part-3-Battery-Node-DHT22-ePaper/Ch15_5_Wake_Read_Sleep) |
-| 15.4 | **Measure & gotchas** | 6 | Your board's real current in each state | USB power meter or multimeter | [`Ch15_6_Measure`](Part-4-Measure-and-Gotchas/Ch15_6_Measure) |
+| 3 | **The battery node** | 5 | Wake → Read → Show → Sleep | DHT22 + 1.54" e-Paper | [`Ch15_5_Wake_Read_Sleep`](Part-3-Battery-Node-DHT22-ePaper/Ch15_5_Wake_Read_Sleep) |
+| 4 | **Measure & gotchas** | 6 | Your board's real current in each state | USB power meter or multimeter | [`Ch15_6_Measure`](Part-4-Measure-and-Gotchas/Ch15_6_Measure) |
 | | | 7 | Gotcha: `Serial.flush()` before sleep | ESP32 only | [`Ch15_7_Serial_Flush`](Part-4-Measure-and-Gotchas/Ch15_7_Serial_Flush) |
 | | | 8 | Gotcha: outputs let go, `gpio_hold_en()` | ESP32 (on-board LED) | [`Ch15_8_GPIO_Hold`](Part-4-Measure-and-Gotchas/Ch15_8_GPIO_Hold) |
 
@@ -73,7 +73,7 @@ A sensor node is awake **0.3%** of the time. The other 99.7% decides your batter
 
 ---
 
-# Part 15.1: Sleep Modes, and Why Deep Sleep Is a Reboot
+# Part 1: Sleep Modes, and Why Deep Sleep Is a Reboot
 
 ## Experiment 1: Light Sleep vs Deep Sleep
 
@@ -158,7 +158,7 @@ Awake for 12 ms. Sleeping 10 s...
 | `bootCount` resets to 1 after pressing EN or unplugging | Expected | RTC memory survives deep sleep, not a reset or power-off |
 | Garbage characters at boot | ROM log at a different speed on some boards | Normal. The sketch's own lines print cleanly at 115200 |
 
-### Key ideas (Part 15.1)
+### Key ideas (Part 1)
 
 - **Light sleep = pause** (~0.8 mA, RAM kept). **Deep sleep = reboot** (~10 µA, only RTC memory kept).
 - **Put the whole job in `setup()`** for a deep sleep node; `loop()` never runs.
@@ -167,7 +167,7 @@ Awake for 12 ms. Sleeping 10 s...
 
 ---
 
-# Part 15.2: Wake Sources
+# Part 2: Wake Sources
 
 A timer is not the only alarm clock. A button, a door switch or a touch pad can wake the chip too. After each wake, ask `esp_sleep_get_wakeup_cause()` **why** it woke:
 
@@ -262,7 +262,7 @@ Your numbers will differ: they depend on the wire length and the board.
 | Wrong channel | Wire not on GPIO15 | T3 = GPIO15 on the classic ESP32 |
 | `touchSleepWakeUpEnable` not declared | ESP32-C3 / C6 / H2 (no touch) or an old core | Use a classic ESP32 or S2/S3, core 3.x |
 
-### Key ideas (Part 15.2)
+### Key ideas (Part 2)
 
 - **Wake sources stack.** Enable a button *and* a timer; whichever comes first wins.
 - **Always ask why.** `esp_sleep_get_wakeup_cause()` lets one sketch react differently to each wake.
@@ -272,7 +272,7 @@ Your numbers will differ: they depend on the wire length and the board.
 
 ---
 
-# Part 15.3: The Battery Node
+# Part 3: The Battery Node
 
 ## Experiment 5: Wake → Read → Show → Sleep (DHT22 + e-Paper)
 
@@ -349,7 +349,7 @@ The e-Paper shows the temperature, humidity, boot number and "Next update in 15 
 | No boot messages, sketch still runs | DHT22 data on GPIO15 (strapping pin) | Move DATA to GPIO27 |
 | Battery drains faster than calculated | A sensor or the board stays powered while asleep | Switch sensors off before sleep; measure the board itself (Experiment 6) |
 
-### Key ideas (Part 15.3)
+### Key ideas (Part 3)
 
 - **Do the job, then sleep.** Everything happens in `setup()`. Awake time is the cost; keep it short.
 - **Switch off what you don't need.** Power sensors from a GPIO (small loads) or a transistor (large ones).
@@ -359,7 +359,7 @@ The e-Paper shows the temperature, humidity, boot number and "Next update in 15 
 
 ---
 
-# Part 15.4: Measure, and Four Gotchas
+# Part 4: Measure, and Four Gotchas
 
 ## Experiment 6: Measure Your Board's Real Current
 
@@ -497,7 +497,7 @@ Boot #2 · LED ON · sleeping 5 s WITH gpio_hold_en() -> it stays lit
 
 > A held output keeps drawing current while asleep. Hold only what must stay put.
 
-### Key ideas (Part 15.4)
+### Key ideas (Part 4)
 
 - **Datasheet numbers are for the chip,** not your board. Always measure, in series.
 - **Sleep current × sleep time** usually decides battery life, because a node sleeps 99.7% of the time.

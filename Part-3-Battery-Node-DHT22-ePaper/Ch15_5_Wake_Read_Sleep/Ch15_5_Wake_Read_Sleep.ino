@@ -1,6 +1,6 @@
 /*
   IoTBhai Full-Stack IoT Engineer Bootcamp
-  Chapter 15 · Experiment 5 — Wake → Read → Show → Sleep   (video 15.3 · deck slide 8)
+  Chapter 15 · Experiment 5 — Wake → Read → Show → Sleep   (Part 3 · deck slide 9)
 
   The pattern every battery sensor node uses:
     1 WAKE   count the boot, ask why we woke

@@ -1,6 +1,6 @@
 /*
   IoTBhai Full-Stack IoT Engineer Bootcamp
-  Chapter 15 · Experiment 3 — Button wake (ext0) with a timer backup   (video 15.2 · deck slide 7)
+  Chapter 15 · Experiment 3 — Button wake (ext0) with a timer backup   (Part 2 · deck slide 8)
 
   What it does
   - Sleeps until GPIO 33 goes LOW (button pressed) OR 30 s pass, whichever comes first.

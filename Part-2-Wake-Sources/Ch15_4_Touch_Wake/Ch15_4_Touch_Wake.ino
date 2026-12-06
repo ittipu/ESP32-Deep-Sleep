@@ -1,6 +1,6 @@
 /*
   IoTBhai Full-Stack IoT Engineer Bootcamp
-  Chapter 15 · Experiment 4 — Touch wake: a bare wire becomes a wake button   (video 15.2 · deck slide 7)
+  Chapter 15 · Experiment 4 — Touch wake: a bare wire becomes a wake button   (Part 2 · deck slide 8)
 
   What it does
   - On the first power-on it measures the touch pad untouched and sets a wake threshold.
